@@ -1,0 +1,34 @@
+<main class="page">
+  <section class="calculator" aria-label="Calculadora">
+    <header class="heading">
+      <span class="eyebrow">CÁLCULO RÁPIDO</span>
+      <h1>Calculadora</h1>
+    </header>
+
+    <div class="screen" aria-live="polite" aria-atomic="true">
+      <span class="screen-label">Resultado</span>
+      <output class="display" [class.display-error]="calculator.error()">
+        {{ calculator.display() }}
+      </output>
+      @if (calculator.error(); as error) {
+        <span class="error-message">{{ error }}</span>
+      }
+    </div>
+
+    <div class="keypad">
+      <button class="key key-clear" type="button" (click)="calculator.clear()" aria-label="Borrar todo">AC</button>
+      @for (operator of operators; track operator) {
+        <button class="key key-operator" type="button" (click)="calculator.setOperator(operator)" [attr.aria-label]="'Operador ' + operator">
+          {{ operator }}
+        </button>
+      }
+
+      @for (digit of digits; track digit) {
+        <button class="key" type="button" (click)="calculator.inputDigit(digit)">{{ digit }}</button>
+      }
+      <button class="key key-zero" type="button" (click)="calculator.inputDigit('0')">0</button>
+      <button class="key" type="button" (click)="calculator.inputDecimal()" aria-label="Punto decimal">.</button>
+      <button class="key key-equals" type="button" (click)="calculator.calculate()" aria-label="Calcular resultado">=</button>
+    </div>
+  </section>
+</main>
